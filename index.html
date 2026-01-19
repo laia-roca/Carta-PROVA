@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tosca - Carta de Cócteles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            font-family: 'Montserrat', sans-serif;
+            background-image: radial-gradient(circle at center, #1a1a2e 0%, #050505 100%);
+            min-height: 100vh;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: #c9a227;
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.2);
+        }
+
+        .gold-text {
+            color: #c9a227;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: #111;
+            border: 1px solid #c9a227;
+            max-width: 400px;
+            width: 90%;
+            padding: 2rem;
+            border-radius: 1rem;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .neon-border {
+            box-shadow: 0 0 10px rgba(201, 162, 39, 0.3);
+        }
+
+        .cocktail-icon svg {
+            filter: drop-shadow(0 0 5px rgba(201, 162, 39, 0.5));
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="text-center mb-12">
+        <h1 class="text-6xl md:text-8xl gold-text mb-2 tracking-widest uppercase">Tosca</h1>
+        <p class="text-gray-400 tracking-widest uppercase text-sm">Moià a les fosques</p>
+        <div class="w-24 h-1 bg-[#c9a227] mx-auto mt-6"></div>
+    </header>
+
+    <!-- Menu Grid -->
+    <main class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Mojito -->
+        <div class="glass-card p-8 rounded-2xl text-center" onclick="showDetails('mojito')">
+            <div class="cocktail-icon mb-6 flex justify-center">
+                <svg width="80" height="120" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 20 L65 20 L60 110 L20 110 Z" stroke="#c9a227" stroke-width="2"/>
+                    <path d="M18 40 C30 35 50 45 62 40" stroke="#c9a227" stroke-width="1.5"/>
+                    <circle cx="30" cy="60" r="3" fill="#4ade80" />
+                    <circle cx="50" cy="85" r="3" fill="#4ade80" />
+                    <rect x="38" y="10" width="2" height="60" fill="#c9a227" transform="rotate(-10 38 10)"/>
+                </svg>
+            </div>
+            <h2 class="text-2xl gold-text uppercase tracking-wider">Mojito</h2>
+        </div>
+
+        <!-- Margarita -->
+        <div class="glass-card p-8 rounded-2xl text-center" onclick="showDetails('margarita')">
+            <div class="cocktail-icon mb-6 flex justify-center">
+                <svg width="100" height="120" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 30 C10 60 45 70 45 70 L45 105 L30 110 L70 110 L55 105 L55 70 C55 70 90 60 90 30 Z" stroke="#c9a227" stroke-width="2"/>
+                    <line x1="10" y1="30" x2="90" y2="30" stroke="#c9a227" stroke-width="2"/>
+                    <circle cx="20" cy="30" r="2" fill="white" />
+                </svg>
+            </div>
+            <h2 class="text-2xl gold-text uppercase tracking-wider">Margarita</h2>
+        </div>
+
+        <!-- Negroni -->
+        <div class="glass-card p-8 rounded-2xl text-center" onclick="showDetails('negroni')">
+            <div class="cocktail-icon mb-6 flex justify-center">
+                <svg width="80" height="120" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="40" width="40" height="60" stroke="#c9a227" stroke-width="2"/>
+                    <rect x="25" y="60" width="30" height="35" fill="#f87171" fill-opacity="0.3"/>
+                    <path d="M40 50 Q55 45 50 65" stroke="#fbbf24" stroke-width="2"/>
+                </svg>
+            </div>
+            <h2 class="text-2xl gold-text uppercase tracking-wider">Negroni</h2>
+        </div>
+
+        <!-- Daiquiri -->
+        <div class="glass-card p-8 rounded-2xl text-center" onclick="showDetails('daiquiri')">
+            <div class="cocktail-icon mb-6 flex justify-center">
+                <svg width="100" height="120" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 20 L80 20 L50 70 Z" stroke="#c9a227" stroke-width="2"/>
+                    <line x1="50" y1="70" x2="50" y2="105" stroke="#c9a227" stroke-width="2"/>
+                    <line x1="35" y1="105" x2="65" y2="105" stroke="#c9a227" stroke-width="2"/>
+                </svg>
+            </div>
+            <h2 class="text-2xl gold-text uppercase tracking-wider">Daiquiri</h2>
+        </div>
+
+        <!-- Piña Colada -->
+        <div class="glass-card p-8 rounded-2xl text-center" onclick="showDetails('pinacolada')">
+            <div class="cocktail-icon mb-6 flex justify-center">
+                <svg width="80" height="120" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 30 C25 20 55 20 55 30 L55 90 C55 105 25 105 25 90 Z" stroke="#c9a227" stroke-width="2"/>
+                    <path d="M55 40 L70 25" stroke="#c9a227" stroke-width="1.5"/>
+                    <rect x="65" y="15" width="10" height="10" fill="#facc15"/>
+                </svg>
+            </div>
+            <h2 class="text-2xl gold-text uppercase tracking-wider">Piña Colada</h2>
+        </div>
+
+        <!-- Bloody Mary -->
+        <div class="glass-card p-8 rounded-2xl text-center" onclick="showDetails('bloodymary')">
+            <div class="cocktail-icon mb-6 flex justify-center">
+                <svg width="80" height="120" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="20" width="30" height="85" stroke="#c9a227" stroke-width="2"/>
+                    <rect x="25" y="40" width="30" height="60" fill="#ef4444" fill-opacity="0.3"/>
+                    <line x1="30" y1="10" x2="30" y2="50" stroke="#4ade80" stroke-width="3"/>
+                </svg>
+            </div>
+            <h2 class="text-2xl gold-text uppercase tracking-wider">Bloody Mary</h2>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-content text-center" onclick="event.stopPropagation()">
+            <button class="absolute top-4 right-4 text-gray-500 hover:text-white" onclick="closeModal()">✕</button>
+            <h3 id="modal-title" class="text-3xl gold-text uppercase mb-6 tracking-widest"></h3>
+            <div class="text-left">
+                <p class="text-xs uppercase tracking-widest text-gray-500 mb-4 border-b border-gray-800 pb-2">Ingredientes</p>
+                <ul id="modal-ingredients" class="space-y-3 text-gray-300">
+                    <!-- Ingredients list -->
+                </ul>
+            </div>
+            <button class="mt-8 px-6 py-2 border border-[#c9a227] text-[#c9a227] hover:bg-[#c9a227] hover:text-black transition-colors uppercase text-sm tracking-widest" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <footer class="mt-20 text-center text-gray-600 text-sm">
+        <p>&copy; 2024 Tosca Bar. Disfruta con responsabilidad.</p>
+    </footer>
+
+    <script>
+        const cocktails = {
+            mojito: {
+                name: "Mojito",
+                ingredients: ["Ron blanco", "Lima", "Azúcar", "Hojas de hierbabuena", "Soda", "Hielo"]
+            },
+            margarita: {
+                name: "Margarita",
+                ingredients: ["Tequila", "Triple sec (o Cointreau)", "Zumo de lima", "Sal (para el borde)", "Hielo"]
+            },
+            negroni: {
+                name: "Negroni",
+                ingredients: ["Ginebra", "Campari", "Vermut rojo", "Hielo", "Piel de naranja"]
+            },
+            daiquiri: {
+                name: "Daiquiri",
+                ingredients: ["Ron blanco", "Zumo de lima", "Azúcar", "Hielo"]
+            },
+            pinacolada: {
+                name: "Piña Colada",
+                ingredients: ["Ron blanco", "Zumo de piña", "Crema de coco", "Hielo"]
+            },
+            bloodymary: {
+                name: "Bloody Mary",
+                ingredients: ["Vodka", "Zumo de tomate", "Zumo de limón", "Salsa Worcestershire", "Tabasco", "Sal y pimienta"]
+            }
+        };
+
+        function showDetails(id) {
+            const cocktail = cocktails[id];
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modal-title');
+            const list = document.getElementById('modal-ingredients');
+
+            title.innerText = cocktail.name;
+            list.innerHTML = cocktail.ingredients.map(ing => 
+                `<li class="flex items-center"><span class="w-1.5 h-1.5 bg-[#c9a227] rounded-full mr-3"></span>${ing}</li>`
+            ).join('');
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
